@@ -1,5 +1,5 @@
 # EXECUTAR_ANALISE.R
-# Runner: verifies the SHA-256 checksums in MANIFESTO_EXECUCAO.csv, then runs scripts 00-09 in order
+# Runner: verifies the SHA-256 checksums in MANIFESTO_EXECUCAO.csv, then runs scripts 00-10 in order
 # with per-step checkpoints and resume.
 # Part of the analysis code for the CAPD item-level NfL/S100B analysis (MIT License).
 
@@ -11,7 +11,7 @@ m<-read.csv('MANIFESTO_EXECUCAO.csv',stringsAsFactors=FALSE)
 for(i in seq_len(nrow(m)))stopifnot(file.exists(m$arquivo[i]),identical(digest::digest(file=m$arquivo[i],algo='sha256'),m$sha256[i]))
 manifest_hash<-digest::digest(file='MANIFESTO_EXECUCAO.csv',algo='sha256')
 run<-new.env(parent=globalenv())
-fs<-c('00_setup.R','00b_motor_deltarho.R','01_data_prep.R','02_descritivas.R','03_precisao_MDE.R','04_S1_primaria.R','05_S2_dominios.R','06_H2H3_diferenca_rho.R','07_H5_comparadores.R','08_transicoes.R','09_H4_sensibilidades.R')
+fs<-c('00_setup.R','00b_motor_deltarho.R','01_data_prep.R','02_descritivas.R','03_precisao_MDE.R','04_S1_primaria.R','05_S2_dominios.R','06_H2H3_diferenca_rho.R','07_H5_comparadores.R','08_transicoes.R','09_H4_sensibilidades.R','10_additional_analyses.R')
 dir.create('output',showWarnings=FALSE)
 status_path<-'output/STATUS_EXECUCAO.csv'
 st<-data.frame(script=character(),estado=character(),inicio=character(),fim=character(),erro=character())

@@ -94,9 +94,6 @@ cat(sprintf("  Sobre a amostra analitica completa            : %s\n",
             fmt_contagem(sum(ativo_d5), nA)))
 cat("DERIVACAO, nao medida direta: assume inicio do tratamento no dia de\n")
 cat("inicio do delirium.\n")
-cat("Nao foi feita analise de\n")
-cat("sensibilidade adicional: a restricao aos nao expostos deixaria cerca de 18\n")
-cat("pacientes e elevaria o |rho| minimo detectavel de 0,48 para 0,63.\n")
 if (any(is.na(fim_tto[com_delirium])))
   cat("ATENCAO: ", sum(is.na(fim_tto[com_delirium])),
       " paciente(s) com delirium sem inicio ou duracao registrados.\n", sep = "")

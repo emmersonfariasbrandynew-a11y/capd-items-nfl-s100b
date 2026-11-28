@@ -1,0 +1,17 @@
+"day","item","label","score_0","score_1","score_2","score_3","score_4"
+"D1","Q1","Contato visual com o cuidador",0,13,10,8,3
+"D1","Q2","Movimentos com proposito",5,10,4,12,3
+"D1","Q3","Percepcao do ambiente",11,14,3,6,0
+"D1","Q4","Comunicacao de necessidades",9,9,1,14,1
+"D1","Q5","Inquietacao",5,10,0,11,8
+"D1","Q6","Inconsolabilidade",4,10,4,8,8
+"D1","Q7","Hipoatividade / interacao reduzida",3,12,1,11,7
+"D1","Q8","Latencia de resposta",14,8,6,6,0
+"D5","Q1","Contato visual com o cuidador",0,5,5,10,14
+"D5","Q2","Movimentos com proposito",14,11,9,0,0
+"D5","Q3","Percepcao do ambiente",15,16,2,1,0
+"D5","Q4","Comunicacao de necessidades",6,9,13,4,2
+"D5","Q5","Inquietacao",0,13,11,8,2
+"D5","Q6","Inconsolabilidade",9,8,12,4,1
+"D5","Q7","Hipoatividade / interacao reduzida",9,5,10,8,2
+"D5","Q8","Latencia de resposta",22,9,1,1,1

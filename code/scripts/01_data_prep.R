@@ -26,7 +26,7 @@ for (cn in num_cols) if (!is.numeric(D[[cn]])) {
   else registrar("ATENCAO: coluna '%s' nao e numerica e nao pode ser convertida.", cn)
 }
 
-HASH_BASELINE <- "763e2673267b58128d0de888f3be893170b158847b4d9fac376b1fe7ceb6e830"
+HASH_BASELINE <- "f31b3a754a9417fe683ee2a98cfa973b36ef6120d3b6c6b28e6e49f2b08870e2"
 
 if (!requireNamespace("digest", quietly = TRUE))
   stop("Pacote 'digest' ausente: a integridade do banco NAO pode ser conferida.\n",
@@ -144,7 +144,7 @@ registrar("\n=== 1.6 ANCORA DESENVOLVIMENTAL ===")
 registrar("Preenchidas: %d/%d | divergentes da faixa etaria: %d",
           sum(!is.na(D$capd_anchor)), nrow(D), length(divergentes))
 if (length(divergentes))
-  print(data.frame(ID = D$ID[divergentes], idade = D$idm[divergentes],
+  print(data.frame(study_id = D$study_id[divergentes], idade = D$idm[divergentes],
                    anchor = D$capd_anchor[divergentes],
                    esperada = esperada[divergentes]))
 } else registrar("Anchor check skipped: age in months not available in the repository dataset.")

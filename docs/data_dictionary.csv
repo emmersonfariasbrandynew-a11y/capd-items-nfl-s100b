@@ -1,14 +1,14 @@
 variable,source_variable,description,type,unit,coding_or_range,missing_values,used_in,anonymization_note
 study_id,ID (replaced),Repository participant code,integer,,1–45; assigned in random order,none,all scripts (record key),Original study ID replaced; linkage key not deposited
-age_group,idm (derived),"Age at enrollment, grouped",categorical,years,"'<1', '1-5', '>=6'",none,Table 1 (descriptive),Exact age in months not deposited; median age in Table 1 cannot be reproduced exactly
+age_group,idm (derived),"Age at enrollment, grouped",categorical,years,"'<1', '1-5', '>=6'",none,Table 1 (descriptive),Grouped age; exact age in months is provided in idm (restricted dataset)
 capd_anchor,capd_anchor,Developmental age band used to select the CAPD developmental anchor points,categorical,months,"'0-6m', '>6-12m', '>12-24m', '>24m'",none,"01, 02",Coarse age band (assessment tool requirement)
 sexo,sexo,Sex,binary,,1 = male; 0 = female,none,Table 1,
 PELOD2,PELOD2,Pediatric Logistic Organ Dysfunction-2 score at PICU admission,integer,points,0–33 (instrument range),none,Table 1,
-PRISMIV%,PRISMIV%,"Pediatric Risk of Mortality IV, predicted risk of death, at PICU admission",continuous,%,0–100,none,Table 1S,
+PRISMIV%,PRISMIV%,"Pediatric Risk of Mortality IV, predicted risk of death, at PICU admission",continuous,%,0–100,none,Table 1S; 10_additional_analyses.R (adjusted sensitivity analysis),
 sepsis,sepsis,Sepsis,binary,,1 = yes; 0 = no,none,Table 1,
 SHOCK,SHOCK,Shock,binary,,1 = yes; 0 = no (all participants = 1),none,Table 1,
 sdra,sdra,Pediatric acute respiratory distress syndrome,binary,,1 = yes; 0 = no,none,Table 1,
-sedation time,sedation time,"Duration of sedation, from the start of the first continuous intravenous sedative or analgesic infusion to discontinuation of intravenous administration",continuous,days,> 0,none,Table 1,
+sedation time,sedation time,"Duration of sedation, from the start of the first continuous intravenous sedative or analgesic infusion to discontinuation of intravenous administration",continuous,days,> 0,none,Table 1; 10_additional_analyses.R (adjusted sensitivity analysis),
 obitooverall,obitooverall,In-hospital death,binary,,1 = yes; 0 = no,none,Table 1,
 rassd1,rassd1,"Richmond Agitation-Sedation Scale, study day 1",integer,points,-5 to +4; coma = -4 or -5,none,"01 (classification), Table 1",
 rassd5,rassd5,"Richmond Agitation-Sedation Scale, study day 5",integer,points,-5 to +4; coma = -4 or -5,none,"01 (classification), Table 1",
@@ -49,3 +49,14 @@ NFLD1,NFLD1,"Plasma neurofilament light chain (NfL), study day 1; Human Neurofil
 NFLD5,NFLD5,"Plasma neurofilament light chain (NfL), study day 5; Human Neurofilament-Light Chain ELISA Kit (MBS9399603, MyBioSource), duplicate wells, standard curve 15.6-1,000 pg/mL, samples diluted 1:10, concentrations corrected for dilution; blinded to clinical scores",continuous,ng/mL,> 0; analyzed as ln(day 5) - ln(day 1) for changes,none,all biomarker analyses,
 SB100D1,SB100D1,"Plasma S100 calcium-binding protein B (S100B), study day 1; Human S100B DuoSet ELISA (DY1820-05, R&D Systems), duplicate wells, standard curve 15.6-1,000 pg/mL, samples diluted 1:10, concentrations corrected for dilution; blinded to clinical scores",continuous,ng/mL,> 0; analyzed as ln(day 5) - ln(day 1) for changes,none,all biomarker analyses,
 SB100D5,SB100D5,"Plasma S100 calcium-binding protein B (S100B), study day 5; Human S100B DuoSet ELISA (DY1820-05, R&D Systems), duplicate wells, standard curve 15.6-1,000 pg/mL, samples diluted 1:10, concentrations corrected for dilution; blinded to clinical scores",continuous,ng/mL,> 0; analyzed as ln(day 5) - ln(day 1) for changes,none,all biomarker analyses,
+idm,idm,Age at enrollment,continuous,months,> 0,none,10_additional_analyses.R (age-adjusted sensitivity analysis; descriptives),Exact age in months; deposited only in the restricted-access dataset
+KDIGO,KDIGO,"Acute kidney injury, worst Kidney Disease: Improving Global Outcomes stage recorded at PICU admission (not reassessed on day 5)",ordinal,,0–3,none,10_additional_analyses.R (KDIGO-adjusted sensitivity analysis; descriptives),
+TSR,TSR,Kidney replacement therapy during the PICU stay,binary,,1 = yes; 0 = no,none,10_additional_analyses.R (descriptives),
+SHOCTIP,SHOCTIP,Type of shock,categorical,,1 = hypovolemic; 2 = cardiogenic; 3 = septic; 4 = obstructive; 0 = no shock,none,10_additional_analyses.R (descriptives),
+Pnm,Pnm,Pneumonia,binary,,1 = yes; 0 = no,none,10_additional_analyses.R (descriptives),
+fentanyl EV dose,fentanyl EV dose,Continuous intravenous fentanyl dose among exposed children,continuous,µg/kg/h,> 0,blank = not exposed,10_additional_analyses.R (descriptives),
+morphinedose EV,morphinedose EV,Continuous intravenous morphine dose among exposed children,continuous,µg/kg/h,> 0,blank = not exposed,10_additional_analyses.R (descriptives),
+dceta EV,dceta EV,Continuous intravenous ketamine dose among exposed children,continuous,µg/kg/min,> 0,blank = not exposed,10_additional_analyses.R (descriptives),
+dbenzo EV,dbenzo EV,Continuous intravenous midazolam dose among exposed children,continuous,mg/kg/h,> 0,blank = not exposed,10_additional_analyses.R (descriptives),
+dprecedex,dprecedex,Continuous intravenous dexmedetomidine dose among exposed children,continuous,µg/kg/h,> 0,blank = not exposed,10_additional_analyses.R (descriptives),
+Propofol dose,Propofol dose,Continuous intravenous propofol dose among exposed children,continuous,mg/kg/h,> 0,blank = not exposed,10_additional_analyses.R (descriptives),

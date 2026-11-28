@@ -52,8 +52,8 @@ CAMINHO_DADOS <- file.path("..", "data_restricted", "capd_items_biomarkers_anony
 ABA_DADOS     <- "dados"
 
 ASSINATURA_BANCO <- list(
-  rotulo = "anonymized repository dataset (2026-10-14)",
-  linhas = 45L, colunas = 50L,
+  rotulo = "anonymized repository dataset, v1.1.0",
+  linhas = 45L, colunas = 61L,
   tipodelierium_na = 0L,
   tipodelierium_tab = c(`0` = 25L, `1` = 8L, `2` = 7L, `3` = 5L),
   deliriumtto_na = 25L,
