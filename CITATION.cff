@@ -3,7 +3,7 @@ message: "If you use this code or these results, please cite the article and thi
 title: "Plasma neurofilament light chain, S100 calcium-binding protein B, and individual delirium screening items in mechanically ventilated children: analysis code and aggregated results"
 type: software
 license: MIT
-version: 1.1.0
+version: 1.1.1
 date-released: "2026-11-28"
 authors:
   - family-names: "de Farias"
